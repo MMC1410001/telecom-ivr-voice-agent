@@ -1,0 +1,17 @@
+services:
+  acmevoice-tata-inbound-ivr-1:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PYTHON_VERSION: 3.11.6
+    container_name: acmevoice-tata-inbound-ivr-1
+    ports:
+      - "5061:5060"
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+      - FASTAPI_PORT=5060
+      - LIVEKIT_API_KEY=${LIVEKIT_API_KEY}
+      - LIVEKIT_API_SECRET=${LIVEKIT_API_SECRET}
+    user: "10001"
